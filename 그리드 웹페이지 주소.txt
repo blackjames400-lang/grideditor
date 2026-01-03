@@ -1,0 +1,7 @@
+http://localhost:5173/
+
+cmd
+
+rd /s /q node_modules\.vite 입력 후 엔터 (기존 기록 삭제)
+
+npm run dev 입력 (새로 시작)

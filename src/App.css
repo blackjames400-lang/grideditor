@@ -1,0 +1,79 @@
+/* editor-style.css */
+
+/* 1. 텍스트 렌더링 최적화 및 기본 설정 */
+body { 
+    font-family: 'Pretendard', sans-serif; 
+    -webkit-tap-highlight-color: transparent;
+    /* 폰트를 더 선명하게 만듭니다 */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* 2. 그리드 컨테이너 설정 */
+.grid-container {
+    display: grid;
+    width: fit-content;
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: visible !important;
+    margin: 0 auto;
+    /* 드래그 시 글자가 선택되는 현상 방지 */
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* 3. 슬라이더(Input Range) 커스텀 - 조작감 개선 */
+input[type=range] {
+    -webkit-appearance: none;
+    background: transparent;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: #4f46e5; /* Indigo 600 */
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(79, 70, 229, 0.4);
+    margin-top: -6px; /* 트랙 중앙 정렬용 */
+    transition: transform 0.2s;
+}
+
+input[type=range]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    background: #e2e8f0; /* Slate 200 */
+    border-radius: 2px;
+}
+
+/* 4. 스크롤바 커스텀 - 가시성 개선 */
+.custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+.custom-scrollbar::-webkit-scrollbar-thumb { 
+    background: #cbd5e1; 
+    border-radius: 10px; 
+    border: 1px solid #f1f5f9;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* 5. 뷰 전환 버튼 (ID 대신 클래스로 변경하여 Tailwind 충돌 방지) */
+.btn-view-toggle { 
+    padding: 10px 24px; 
+    border-radius: 8px; 
+    font-size: 11px; 
+    font-weight: 900; 
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+/* 이미지 보정: 캔버스 내 이미지가 깨지지 않게 설정 */
+#grid-output img {
+    image-rendering: -webkit-optimize-contrast; /* 이미지 선명도 향상 */
+    backface-visibility: hidden;
+}
